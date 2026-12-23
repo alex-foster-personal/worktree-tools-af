@@ -1,0 +1,14 @@
+[project]
+name = "worktree-tools-af"
+version = "0.1.0"
+description = "Sweep, register and safely reap git worktrees, with rescue refs"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

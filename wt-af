@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# wt-af: entry point. Run it from anywhere; it finds its own checkout.
+set -euo pipefail
+here=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || echo "${BASH_SOURCE[0]}")")" && pwd -P)
+run_module() {
+  PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -P -m "$@"
+}
+case "${1:-}" in
+  sweep) shift; exec bash "$here/worktree_tools_af/worktree_sweep.sh" "$@" ;;
+  keep|unkeep) exec bash "$here/worktree_tools_af/worktree_sweep.sh" "$@" ;;
+  rescue) shift; run_module worktree_tools_af.rescue "$@" ;;
+  register|status|reap|restore|guard|--*) run_module worktree_tools_af.lifecycle "$@" ;;
+  *) echo "usage: wt-af sweep|keep|unkeep|register|status|reap|restore|guard|rescue ..." >&2; exit 2 ;;
+esac

@@ -1,0 +1,23 @@
+# Copy to ~/.config/worktree-tools-af/config.toml and edit. Every key is optional,
+# except that the sweep needs `roots` here or --root on the command line.
+
+[sweep]
+roots = ["~/projects/example-org", "~/.codex/worktrees"]  # searched for git checkouts
+scan_depth = 4                  # how deep under each root to look for .git
+idle_hours = 24                 # merged worktrees go after this much idle time
+pushed_idle_hours = 72          # unmerged but pushed to origin; 0 keeps them all
+state_dir = "~/.local/state/worktree-tools-af"
+
+[reap]
+stale_hours = 72
+cap = 30                        # `guard` refuses at this many linked worktrees
+floor_gb = 10                   # `guard` refuses below this much free disk
+github = true                   # read pull request state with the gh CLI
+backup_root = "~/.cache/worktree-tools-af/backups"
+backup_remote = ""              # e.g. "backup@backup.example.com"; empty means local only
+backup_remote_dir = "worktree-backups"
+regenerable_prefixes = []       # e.g. ["web/generated/"], build output to leave out of backups
+
+[rescue]
+push = false                    # also push rescue refs to origin (needs gitleaks to pass)
+expiry_days = 7                 # the sweep deletes older rescue refs; 0 never deletes
