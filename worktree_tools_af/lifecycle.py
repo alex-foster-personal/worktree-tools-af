@@ -143,7 +143,7 @@ def back_up(worktree: Worktree, paths: list[str], backup_root: Path, *,
 
 def _copy_off_machine(files: list[Path], remote: str, remote_dir: str) -> str:
     if not remote:
-        return "skipped (no backup_remote)"
+        return "kept on this machine only"
     try:
         probe = subprocess.run(
             ["ssh", "-o", "BatchMode=yes", "-o", f"ConnectTimeout={REMOTE_PROBE_TIMEOUT_S}",

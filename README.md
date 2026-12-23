@@ -4,6 +4,8 @@ Command line tools that sweep, register and safely reap git worktrees, and pin u
 
 Started Sun 6 Sep 2026 as a private tool. This public copy was cleaned up and published, with a fresh history, on Wed 23 Dec 2026.
 
+![A sweep removes a finished git worktree and keeps unsaved ones; a forced removal pins two unpushed commits and backs up files first, and a restore brings everything back.](docs/demo.svg)
+
 ## Requirements
 
 - Linux (see Known gaps for macOS)
