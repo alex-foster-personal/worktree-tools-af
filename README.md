@@ -9,7 +9,7 @@ Started Sun 6 Sep 2026 as a private tool. This public copy was cleaned up and pu
 ## Requirements
 
 - Linux (see Known gaps for macOS)
-- Python 3.12 or newer, no third-party packages
+- Python 3.12 or newer, no third-party packages. If `python3` is older, `wt-af` looks for `python3.14`, `python3.13` and `python3.12`; set `WT_AF_PYTHON` to choose one
 - git, bash, jq, `ps`, `pgrep`, `lsof`
 - Optional: [`gh`](https://cli.github.com/), signed in, for pull request state on github.com repositories
 - Optional: [gitleaks](https://github.com/gitleaks/gitleaks) 8.19 or newer, to scan rescued commits

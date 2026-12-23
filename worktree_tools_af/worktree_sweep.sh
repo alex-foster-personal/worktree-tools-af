@@ -25,6 +25,7 @@
 # sweep.log, last-run.json and runs.jsonl in state_dir.
 # Kept compatible with bash 3.2.
 set -uo pipefail
+PYTHON=${WT_AF_PYTHON:-python3}  # wt-af picks one that is new enough
 
 SELF_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 CONFIG_PY="$SELF_DIR/config.py"
@@ -268,7 +269,7 @@ expire_rescues() { # common dir
   [ -n "$refs" ] || return 0
   args=(expire --git-dir "$common" --days "$EXPIRY_DAYS")
   [ "$FETCH" -eq 1 ] && [ "$PUSH" -eq 1 ] && args+=(--remote)
-  out=$(python3 "$RESCUE_PY" "${args[@]}" 2>&1) \
+  out=$("$PYTHON" "$RESCUE_PY" "${args[@]}" 2>&1) \
     || { emit UNKNOWN rescue-expiry "$common" "$(echo "$out" | tail -1 | cut -c1-200)"; return; }
   echo "RESCUE-EXPIRY $common $out"
 }
@@ -371,9 +372,9 @@ main() {
       *) die "unknown argument: $1" ;;
     esac
   done
-  for tool in git jq python3; do command -v "$tool" >/dev/null || die "$tool not on PATH"; done
-  if [ -n "$config" ]; then settings=$(python3 "$CONFIG_PY" dump --config "$config") || exit 2
-  else settings=$(python3 "$CONFIG_PY" dump) || exit 2
+  for tool in git jq "$PYTHON"; do command -v "$tool" >/dev/null || die "$tool not on PATH"; done
+  if [ -n "$config" ]; then settings=$("$PYTHON" "$CONFIG_PY" dump --config "$config") || exit 2
+  else settings=$("$PYTHON" "$CONFIG_PY" dump) || exit 2
   fi
   local use_config_roots=0
   [ ${#ROOTS[@]} -eq 0 ] && use_config_roots=1
